@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocFlow - проверка счетов и выгрузка в Excel</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>DocFlow: проверка счетов и накладных</h1>
+        <p class="sub">Загрузите файл (.pdf, .xlsx, .csv, .txt) или вставьте текст документа. Сервис сверит сумму строк с итогом до 1 копейки и соберёт таблицу Excel.</p>
+      </div>
+      <a class="api-link" href="/docs" target="_blank">API документация</a>
+    </header>
+
+    <section class="card">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-text">
+          <strong>Перетащите файл сюда</strong> или выберите с диска (.pdf, .xlsx, .csv, .txt до 5 МБ)
+        </div>
+        <label class="file-btn" for="fileInput">Выбрать файл</label>
+        <input id="fileInput" type="file" accept=".pdf,.xlsx,.csv,.txt" hidden />
+      </div>
+
+      <div class="label-row">
+        <span class="label-title">Или вставьте текст счёта</span>
+        <span class="hint">Формат строки: Название | количество | цена</span>
+      </div>
+      <textarea id="inputText" placeholder="Поставщик: ООО ...&#10;Счёт № 12&#10;Товар | 2 | 1500.00&#10;Итого: 3000.00"></textarea>
+      <div class="actions">
+        <button class="btn-primary" id="parseBtn">Проверить и сохранить</button>
+        <button class="btn-secondary" id="sampleOkBtn">Пример без расхождений</button>
+        <button class="btn-secondary" id="sampleBadBtn">Пример с расхождением</button>
+      </div>
+      <div id="err"></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><small>Проверено документов</small><strong id="stTotal">0</strong></div>
+      <div class="stat"><small>Найдено расхождений</small><strong id="stBad">0</strong></div>
+      <div class="stat"><small>Общая сумма по базе</small><strong id="stSum">0.00 ₽</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="label-row">
+        <span class="label-title">История проверок</span>
+        <span class="hint">Нажмите на строку, чтобы раскрыть позиции</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th aria-label="Раскрыть"></th>
+              <th>№</th>
+              <th>Поставщик</th>
+              <th>Документ</th>
+              <th class="num">По строкам</th>
+              <th class="num">Итого</th>
+              <th>Сверка</th>
+              <th>Файл</th>
+            </tr>
+          </thead>
+          <tbody id="docsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
