@@ -1,5 +1,8 @@
 # DocFlow
 
+[![Tests](https://github.com/MrKartozka/docflow-python/actions/workflows/tests.yml/badge.svg)](https://github.com/MrKartozka/docflow-python/actions/workflows/tests.yml)
+[![Live Demo](https://img.shields.io/badge/demo-docflow--python.vercel.app-0f766e)](https://docflow-python.vercel.app/)
+
 Сервис на Python (FastAPI + SQL + Excel) для проверки счетов, накладных и прайсов.
 
 ## Что умеет
