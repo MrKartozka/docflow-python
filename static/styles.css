@@ -349,3 +349,55 @@ tr.doc-row:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.filter-bar,
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-input,
+.filter-select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.filter-input {
+  min-width: 210px;
+}
+
+.compare-controls .filter-select {
+  flex: 1 1 220px;
+}
+
+.del-btn {
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.del-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cmp-summary {
+  margin: 12px 0 8px;
+  font-size: 13.5px;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}

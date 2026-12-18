@@ -47,7 +47,14 @@
     <section class="card">
       <div class="label-row">
         <span class="label-title">История проверок</span>
-        <span class="hint">Нажмите на строку, чтобы раскрыть позиции</span>
+        <div class="filter-bar">
+          <input id="filterSupplier" class="filter-input" type="search" placeholder="Поиск по поставщику или №..." />
+          <select id="filterStatus" class="filter-select" aria-label="Фильтр по статусу">
+            <option value="">Все статусы</option>
+            <option value="ok">Совпадает</option>
+            <option value="mismatch">С расхождением</option>
+          </select>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -61,11 +68,25 @@
               <th class="num">Итого</th>
               <th>Сверка</th>
               <th>Файл</th>
+              <th aria-label="Удалить"></th>
             </tr>
           </thead>
           <tbody id="docsBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card">
+      <div class="label-row">
+        <span class="label-title">Сравнение двух документов (Счёт vs Накладная)</span>
+        <span class="hint">Выберите 2 сохранённых документа для построчной сверки</span>
+      </div>
+      <div class="compare-controls">
+        <select id="cmpLeft" class="filter-select" aria-label="Первый документ"></select>
+        <select id="cmpRight" class="filter-select" aria-label="Второй документ"></select>
+        <button class="btn-primary" id="compareBtn" type="button">Сравнить</button>
+      </div>
+      <div id="cmpResult"></div>
     </section>
   </div>
 
